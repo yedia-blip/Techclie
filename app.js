@@ -11,8 +11,8 @@ const TH={g:()=>{try{return localStorage.getItem('tcu_theme')||'auto'}catch(e){r
 function ath(){const p=TH.g(),l=matchMedia('(prefers-color-scheme: light)').matches,r=p=='auto'?(l?'light':'dark'):p;document.documentElement.dataset.theme=r;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=r=='light'?'#f0f2f6':'#0f1115'}
 function sth(t){try{localStorage.setItem('tcu_theme',t)}catch(e){}ath();if($('#thm'))acc()}
 function hsp(){const s=$('#sp');if(!s)return;s.classList.add('out');setTimeout(()=>s.remove(),400)}
-const AV=(id,nom,ph,s)=>{const u=ph?`${URL_}/storage/v1/object/public/avatars/${id}/avatar.jpg?v=${Date.parse(ph)}`:'';return u?`<img class="av2" src="${u}" style="width:${s}px;height:${s}px" alt="">`:`<span class="av2" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${esc((nom||'?')[0].toUpperCase())}</span>`};
-const HD=t=>`<div class="hbar"><div class="hdw" onclick="acc()">${AV(me.id,me.nom,me.photo_maj,48)}<div><span class="app">${me.role=='technicien'&&CO?esc(CO.nom):'Chercheur · '+esc(me.nom.split(' ')[0])}</span><b class="pt">${t}</b></div></div></div>`;
+const AV=(id,nom,ph,s,nz)=>{const u=ph?`${URL_}/storage/v1/object/public/avatars/${id}/avatar.jpg?v=${Date.parse(ph)}`:'';return u?`<img class="av2" src="${u}" style="width:${s}px;height:${s}px"${nz?'':' onclick="event.stopPropagation();big(this.src)"'} alt="">`:`<span class="av2" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${esc((nom||'?')[0].toUpperCase())}</span>`};
+const HD=t=>`<div class="hbar"><div class="hdw" onclick="acc()">${AV(me.id,me.nom,me.photo_maj,48,1)}<div><span class="app">${me.role=='technicien'&&CO?esc(CO.nom):'Chercheur · '+esc(me.nom.split(' ')[0])}</span><b class="pt">${t}</b></div></div></div>`;
 function R(h,i,m){clearInterval(timer);let hd='';document.body.className=m||'';if(i!=null&&!m){const t=h.match(/<h2>(.*?)<\/h2>/);if(t){h=h.replace(t[0],'');hd=HD(t[1])}}
   $('#app').innerHTML=hd+h;const n=$('#nav'),L=me&&me.role=='chercheur'?NAVC:NAVT;n.style.display=i!=null?'flex':'none';
   n.innerHTML=i!=null?L.map((t,k)=>`<button class="${k==i?'on':''}" onclick="${t[2]}">${k==2?`<span class="ci">${ic(t[0],k==i)}</span>`:ic(t[0],k==i)}<span>${t[1]}</span></button>`).join(''):'';scrollTo(0,0)}
@@ -42,4 +42,3 @@ async function start(){
   const {data}=await sb.auth.getSession();
   if(data.session)await load();else LS.g('tc_seen')?wel():onb(0);hsp()}
 //FIN
-                                           
