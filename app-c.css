@@ -1,0 +1,7 @@
+
+.bub.sl{box-shadow:0 0 0 2px #ef4444 inset;background-image:linear-gradient(rgba(239,68,68,.4),rgba(239,68,68,.4))}
+.ovl{position:fixed;inset:0;z-index:260;background:var(--bg,#f1f3f8);overflow:auto}.pfh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--card);border-bottom:1px solid var(--bd)}
+.pfp img,.pfp .av2{display:block;width:100%;max-height:55vh;min-height:200px;object-fit:cover;border-radius:0;background:var(--bd);display:flex;align-items:center;justify-content:center}.pfp img{display:block}
+.stars{color:#f5a623;letter-spacing:1px}.bar5{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.bar5 div{flex:1;background:var(--bd);height:8px;border-radius:4px;overflow:hidden}.bar5 i{display:block;height:100%;background:#f5a623}
+.tst{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:20px;z-index:500;font-size:14px}
+/*FIN*/
