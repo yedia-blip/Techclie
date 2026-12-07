@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>TechClie Créateur</title>
+<html lang="fr"><head><meta charset="utf-8"><title>TechClie Développeur</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f1115"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
 <link rel="manifest" href="admin.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>(function(){try{var p=localStorage.getItem('tc_theme')||'auto',l=matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=p=='auto'?(l?'light':'dark'):p}catch(e){document.documentElement.dataset.theme='dark'}})()</script>
 <style>.sp{position:fixed;inset:0;z-index:99;background:#001433;display:flex;align-items:center;justify-content:center;transition:opacity .35s}.sp.out{opacity:0;pointer-events:none}.sp img{width:247px;height:247px;transform:translate(-6px,-14px)}.dg{position:absolute;background-image:radial-gradient(rgba(150,190,255,.4) 1.6px,transparent 1.9px);background-size:13px 13px;opacity:0;animation:fi .9s .15s forwards;-webkit-mask-image:linear-gradient(135deg,#000 0%,transparent 85%);mask-image:linear-gradient(135deg,#000 0%,transparent 85%)}.dg.a{left:18px;top:calc(40px + env(safe-area-inset-top,0px));width:130px;height:200px}.dg.b{right:22px;top:28%;width:90px;height:110px}.dg.c{left:20px;bottom:20%;width:90px;height:120px}.dg.d{right:18px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:140px;height:190px}@keyframes fi{to{opacity:1}}@keyframes rot{to{transform:rotate(360deg)}}.stl{position:absolute;left:0;right:0;top:calc(50% + 84px);text-align:center;font-size:12px;font-weight:600;letter-spacing:.2em;color:#cfe0ff;opacity:0;animation:fi 1s .5s forwards}.spn{position:absolute;left:50%;top:calc(50% + 128px);width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;animation:fi .4s 1.2s forwards,rot .8s 1.2s linear infinite}</style></head><body>
-<div id="sp" class="sp"><i class="dg a"></i><i class="dg b"></i><i class="dg c"></i><i class="dg d"></i><img src="icon-512.png" alt=""><div class="stl">ESPACE CRÉATEUR</div><div class="spn"></div></div>
+<div id="sp" class="sp"><i class="dg a"></i><i class="dg b"></i><i class="dg c"></i><i class="dg d"></i><img src="icon-512.png" alt=""><div class="spn"></div></div>
 <div id="app"></div><nav id="nav"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script>
 (async()=>{
- const L=[["admin-a.css"], ["admin-b.css"], ["admin.js", "box"], ["chat.js", "cview"], ["chat2.js", "ccam"], ["admin3.js", "smsgs"], ["admin2.js", "out"]];
+ const L=[["admin-a.css"], ["admin-b.css"], ["admin-c.css"], ["admin.js", "box"], ["chat.js", "cview"], ["chat2.js", "ccam"], ["admin3.js", "smsgs"], ["admin2.js", "out"]];
  const bad=(f,w)=>{const s=document.getElementById('sp');if(s)s.remove();document.getElementById('app').innerHTML='<div style="padding:60px 18px;color:#ff7b7b;font:16px system-ui,sans-serif">Le fichier <b>'+f+'</b> '+w+' sur GitHub. Recopie-le depuis la page de copie, enregistre, puis recharge.</div>'};
  for(const [f,k] of L){let t;
-  try{const r=await fetch(f+'?v=9',{cache:'no-store'});if(!r.ok)return bad(f,'est introuvable');t=await r.text()}catch(e){return bad(f,'ne se charge pas')}
+  try{const r=await fetch(f+'?v=10',{cache:'no-store'});if(!r.ok)return bad(f,'est introuvable');t=await r.text()}catch(e){return bad(f,'ne se charge pas')}
   const c=f.endsWith('.css');
   if(!t.trimEnd().endsWith(c?'/*FIN*/':'//FIN'))return bad(f,'est incomplet (coupé au collage)');
   if(c){const s=document.createElement('style');s.textContent=t;document.head.appendChild(s)}
