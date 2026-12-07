@@ -66,5 +66,7 @@ html,body{touch-action:pan-x pan-y}#lb,#lb *{touch-action:none}
 .spn2{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite;vertical-align:middle}.vp .spn2{width:26px;height:26px;border-width:3px}
 .tk{letter-spacing:-3px}.bub.me .tk.on{color:#9be7ff}.perr{color:#ffb4b4;font-size:12px;cursor:pointer}
 .fl audio{display:block;width:100%;max-width:230px;height:36px;margin-top:6px}
+.bub{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.bub.sl{box-shadow:0 0 0 2px var(--ac) inset;filter:brightness(.92)}.chh.sel{background:var(--card)}
+.sdn{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--fg);align-items:center;justify-content:center;z-index:7;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ol{display:block;font-size:12px;margin-top:4px;color:inherit;opacity:.8;text-decoration:underline}.perr{display:inline-flex;align-items:center;gap:4px}
 /*FIN*/
-                                                                                                                                                                                                                                                             
