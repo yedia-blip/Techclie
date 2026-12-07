@@ -8,10 +8,10 @@ const NAV=[['users','Comptes','usr()'],['cap','Métiers','met()'],['inbox','Boî
 const pwi=(id,p,ml)=>`<div class="pwr"><input id="${id}" type="password"${ml?` maxlength="${ml}"`:''} placeholder="${p}" autocomplete="current-password"><button type="button" onclick="const e=$('#${id}');e.type=e.type=='password'?'text':'password'">${ic('eye')}</button></div>`;
 const AVA=p=>p&&p.photo_maj?`<img class="av" src="${URL_}/storage/v1/object/public/avatars/${p.id}/avatar.jpg?v=${Date.parse(p.photo_maj)}" onclick="event.stopPropagation();big(this.src,'Photo de profil')" alt="">`:`<div class="av">${esc((p&&p.nom||'?')[0])}</div>`;
 var AID=null,PU=[],BF='attente';
-var BKF=null;history.pushState({a:1},'');addEventListener('popstate',()=>{const o=document.getElementById('lb')||document.getElementById('dr')||document.getElementById('cam');if(o){o.remove();history.pushState({a:1},'');return}if(BKF){history.pushState({a:1},'');try{new Function(BKF)()}catch(e){}}});
+var BKF=null;history.pushState({a:1},'');addEventListener('popstate',()=>{const o=document.getElementById('lb')||document.getElementById('dr')||document.getElementById('cam')||document.getElementById('pf');if(o){o.remove();history.pushState({a:1},'');return}if(BKF){history.pushState({a:1},'');try{new Function(BKF)()}catch(e){}}});
 let sb,tab='forfait',seg='u',qy='',chan,UL=[],DM=[],MT=[],QL=[],EQ=null,MF,DI;
 const LD='<div class="c" style="display:flex;justify-content:center;padding-top:38vh"><div class="dts"><i></i><i></i><i></i></div></div>';
-const HD=t=>{const d=document.documentElement.dataset.theme=='light';return `<div class="hbar"><div class="hdw" onclick="drw()" style="cursor:pointer"><img src="${LG}" alt=""><div><span class="app">TechClie Créateur</span><b class="pt">${t}</b></div></div></div>`};
+const HD=t=>{const d=document.documentElement.dataset.theme=='light';return `<div class="hbar"><div class="hdw" onclick="drw()" style="cursor:pointer"><img src="${LG}" alt=""><div><span class="app">TechClie Développeur</span><b class="pt">${t}</b></div></div></div>`};
 function R(h,i,m){let hd='';document.body.className=m||'';if(i!=null&&!m){const t=h.match(/<h2>(.*?)<\/h2>/);if(t){h=h.replace(t[0],'');hd=HD(t[1])}}$('#app').innerHTML=hd+h;{const k=document.querySelector('.bk2');BKF=k?k.getAttribute('onclick'):null};if(i!=null)setTimeout(bdg,0);const n=$('#nav'),p=i!=null?MP[i]:null;n.style.display=i!=null?'flex':'none';n.innerHTML=i!=null?NAV.map((t,k)=>`<button class="${k==p?'on':''}" onclick="${t[2]}">${k==2?`<span class="ci">${ic(t[0],k==p)}</span>`:ic(t[0],k==p)}<span>${t[1]}</span></button>`).join(''):'';scrollTo(0,0)}
 function ER(t,g){const c=$('#app .c');if(!c)return 0;let e=$('#er');if(!e){e=document.createElement('div');e.id='er';const h=c.querySelector('h2');c.insertBefore(e,h?h.nextSibling:c.firstChild)}e.className=g?'okb':'er';e.textContent=t;scrollTo(0,0);return 0}
 const note=(t,g)=>{const e=$('#msg');if(e)e.innerHTML=`<div class="${g?'okb':'er'}">${esc(t)}</div>`};
@@ -61,4 +61,3 @@ async function adj(id){const {error}=await sb.rpc('admin_ajuster_solde',{p_user:
 async function sta(id,s){if(!await conf(s=='actif'?'Réactiver ce compte ?':'Désactiver ce compte ? Il ne pourra plus utiliser TechClie.'))return;const {error}=await sb.rpc('admin_changer_statut',{p_user:id,p_statut:s});if(error)return alert(error.message);await usr();det(id)}
 //FIN
 //FIN
-                                                                                                                                                                    
