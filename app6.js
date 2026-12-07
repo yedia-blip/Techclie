@@ -24,9 +24,9 @@ async function ppub(){const f=$('#pv').files[0],t=$('#pt').value.trim();if(!t||!
     const {data,error}=await sb.rpc('publier_pub',{p_titre:t,p_description:$('#pd').value.trim(),p_video:p});if(error){await sb.storage.from('pubs').remove([p]);return note(error.message)}
     if(data)await sb.storage.from('pubs').remove([data]);await rme();msg('Publicité publiée ✓ Elle est maintenant visible par les clients.','pub()',0)};
   PS.pub?dlg('Voulez-vous remplacer votre publicité actuelle ? L’ancienne vidéo sera automatiquement supprimée et remplacée par la nouvelle.','Oui, remplacer',go):go()}
-async function rpub(){if(!confirm('Retirer ta publicité ?'))return;const {data}=await sb.rpc('retirer_ma_pub');if(data)await sb.storage.from('pubs').remove([data]);pub()}
+async function rpub(){if(!await conf('Retirer ta publicité ?'))return;const {data}=await sb.rpc('retirer_ma_pub');if(data)await sb.storage.from('pubs').remove([data]);pub()}
 async function sup(){const t=new Date();t.setHours(0,0,0,0);const {count}=await sb.from('support_messages').select('id',{count:'exact',head:true}).eq('user_id',me.id).eq('auteur_id',me.id).gte('cree_le',t.toISOString());
   CX={t:'support_messages',b:'support',f:()=>me.id,filter:'user_id=eq.'+me.id,q:s=>s.eq('user_id',me.id),base:()=>({user_id:me.id,auteur_id:me.id}),rd:()=>sb.rpc('lire_support',{p_user:null}).then(nl)};
   cview({titre:'Support TechClie',sous:'Messages aujourd’hui : '+(count||0)+'/5',av:`<span class="ibd">${ic('chat',0,22)}</span>`,avm:AV(me.id,me.nom,me.photo_maj,46,1),back:'msgs()',idx:1})}
 //FIN
-                     
+      
