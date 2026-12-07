@@ -34,7 +34,7 @@ function thrL(k){const c=CV[k];openThr({did:c.demande_id,tid:c.technicien_id,nom
 function openThr(o){TO=o;thr()}
 async function thr(){const {data:fp}=await sb.rpc('fil_pair',{p_autre:TO.oid}),ids=(fp&&fp.ids&&fp.ids.length)?[...fp.ids]:[TO.did],base=(fp&&fp.fil)||TO.did;if(!ids.includes(TO.did))ids.push(TO.did);
   CX={t:'messages',b:'chat',f:()=>base+'/'+TO.tid,filter:'technicien_id=eq.'+TO.tid,q:s=>s.eq('technicien_id',TO.tid).in('demande_id',ids),base:()=>({demande_id:base,technicien_id:TO.tid,auteur_id:me.id})};
-  await cview({titre:TO.nom,sous:TO.metier,av:AV(TO.oid,TO.nom,TO.ph,46),back:'msgs()',idx:1})}
-function vpub(id){const c=CS.find(x=>x.id==id);if(!c||!c.pub)return;R(`<div class="c"><button class="bk2" onclick="history.back()">${ic('arrowl',0,24)}</button><h2 style="margin-top:12px">Publicité</h2><div class="k"><video controls playsinline preload="metadata" src="${pubU(c.pub.video)}"></video><b>${esc(c.entreprise||c.nom)}</b><div class="m">${esc(c.pub.titre)}</div><button class="b g s" style="margin-top:8px" onclick="epr('${c.id}')">Voir l’entreprise</button></div></div>`,0)}
+  await cview({titre:TO.nom,sous:TO.metier,av:AV(TO.oid,TO.nom,TO.ph,46),avm:AV(me.id,me.nom,me.photo_maj,46,1),back:'msgs()',idx:1})}
+function vpub(id){const c=CS.find(x=>x.id==id);if(!c||!c.pub)return;R(`<div class="c"><button class="bk2" onclick="history.back()">${ic('arrowl',0,24)}</button><h2 style="margin-top:12px">Publicité</h2><div class="k"><div class="bub med" style="margin:0 0 8px">${vcard(pubU(c.pub.video))}</div><b>${esc(c.entreprise||c.nom)}</b><div class="m">${esc(c.pub.titre)}</div><button class="b g s" style="margin-top:8px" onclick="epr('${c.id}')">Voir l’entreprise</button></div></div>`,0)}
 //FIN
   
