@@ -1,6 +1,6 @@
 var PFR={};
 const hm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),RXE=['👍','❤️','😂','😮','😢','🙏'];
-Object.assign(I,{reply:'<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>'});
+Object.assign(I,{reply:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'});
 function pvid(u,who,when){const o=document.createElement('div');o.id='lb';o.className='vv';o.innerHTML=`<div class="lbh"><button class="bk2" style="color:#fff" onclick="this.closest('#lb').remove()">${ic('arrowl',0,24)}</button><div><b>${esc(who||'Vidéo')}</b><div style="font-size:12px;color:#aaa">${esc(when||'')}</div></div></div><video src="${u}" autoplay playsinline preload="auto" onerror="alert('Impossible de lire cette vidéo.')"></video><div class="vct"><div class="vsk"><button class="vpp">${ic('pause',0,26)}</button><span class="tc">0:00</span><input type="range" min="0" max="1000" value="0"><span class="td">0:00</span><button class="vsp">x1,0</button></div></div>`;document.body.appendChild(o);
   const v=o.querySelector('video'),sl=o.querySelector('input'),pp=o.querySelector('.vpp'),tc=o.querySelector('.tc'),td=o.querySelector('.td');let sp=1;
   v.onloadedmetadata=()=>td.textContent=fm(v.duration||0);v.ontimeupdate=()=>{if(v.duration)sl.value=v.currentTime/v.duration*1000;tc.textContent=fm(v.currentTime)};v.onplay=()=>pp.innerHTML=ic('pause',0,26);v.onpause=()=>pp.innerHTML=ic('play',0,26);
@@ -14,7 +14,7 @@ const rtx=x=>x.type=='photo'?'📷 Photo':x.type=='video'?'🎬 Vidéo':x.type==
 function xr(){const id=[...CX.sel][0],x=CX.data.find(y=>String(y.id)==id);if(!x)return;CX.rep={id,nom:x.auteur_id==uid()?'Vous':CX.nm,txt:rtx(x)};xc();rpb();const i=$('#mx');if(i)i.focus()}
 function rpb(){const b=$('#rplb');if(!b)return;b.innerHTML=CX.rep?`<div class="rq"><b>${esc(CX.rep.nom)}</b><span>${esc(CX.rep.txt)}</span></div><button class="ib" onclick="CX.rep=null;rpb()">${ic('x',0,20)}</button>`:''}
 function xj(id){const e=document.querySelector(`.bub[data-id="${id}"]`);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.add('fl2');setTimeout(()=>e.classList.remove('fl2'),1200)}}
-Object.assign(I,{info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',forward:'<polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/>',more:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>'});
+Object.assign(I,{info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',forward:'<path d="M3 20v-2a6 6 0 0 1 6-6h8"/><polyline points="13 7 18 12 13 17"/><polyline points="18 7 23 12 18 17"/>',more:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>'});
 function xs(id){const s=CX.sel=CX.sel||new Set();s.has(id)?s.delete(id):s.add(id);const h=$('.chh');if(!h)return;if(!CX.hh)CX.hh=h.innerHTML;if(!s.size)return xc();xh()}
 function xh(){const h=$('.chh'),s=CX.sel,one=s.size==1,B=(f,i)=>`<button class="bk2" onclick="${f}">${ic(i,0,22)}</button>`;h.innerHTML=`<button class="bk2" onclick="xc()">${ic('arrowl',0,24)}</button><b style="flex:1;font-size:19px">${s.size}</b>${one?B('xr()','reply')+B('xi()','info'):''}${B('xd()','trash')}${B('xy()','copy')}${B('xf()','forward')}${B('xm()','more')}`;h.classList.add('sel');cdraw(0)}
 function xc(){CX.sel=new Set();const h=$('.chh');if(h&&CX.hh){h.innerHTML=CX.hh;h.classList.remove('sel')}cdraw(0)}
@@ -28,3 +28,4 @@ async function xf(){const rows=[...CX.sel].map(i=>CX.data.find(x=>String(x.id)==
   const o=document.createElement('div');o.className='shb';o.onclick=()=>o.remove();o.innerHTML=`<div class="shc" onclick="event.stopPropagation()" style="max-height:70vh;overflow:auto"><p style="margin:0 0 10px;font-weight:700">Transférer à…</p>${T.map((t,i)=>`<button class="b g" data-i="${i}">${esc(t.nom)}</button>`).join('')}</div>`;document.body.appendChild(o);
   o.querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{o.remove();const {error}=await T[+b.dataset.i].go();xc();error?alert(error.message):tst('Transféré')})}
 //FIN
+  
