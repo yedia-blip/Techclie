@@ -33,5 +33,7 @@ async function fwd(rows,T,src){try{let k=0;for(const x of rows){const row={...T.
       row.fichier=dest;row.nom_fichier=x.nom_fichier||null}
     const {error}=await sb.from(T.t).insert(row);if(error)throw error}
   tst('Transféré ✓')}catch(e){alert('Transfert impossible : '+(e.message||e))}}
+async function nettoyer(){try{const adm=typeof AID!=='undefined',{data}=await sb.rpc(adm?'admin_fichiers_expires':'mes_fichiers_expires');if(!data||!data.length)return;const by={};data.forEach(x=>{(by[x.tbl+'|'+x.b]=by[x.tbl+'|'+x.b]||[]).push(x)});
+  for(const k in by){const L=by[k],[tbl,b]=k.split('|');for(let i=0;i<L.length;i+=100){const part=L.slice(i,i+100),{data:rm,error}=await sb.storage.from(b).remove(part.map(x=>x.p));if(error)continue;const ok=new Set((rm||[]).map(o=>o.name)),ids=part.filter(x=>ok.has(x.p)).map(x=>String(x.id));if(ids.length)await sb.rpc('expirer_fichiers',{p_tbl:tbl,p_ids:ids})}}}catch(e){}}
 //FIN
-  
+                                                                                                                                                                                                                                                               
