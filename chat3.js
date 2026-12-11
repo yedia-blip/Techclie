@@ -21,11 +21,17 @@ function xc(){CX.sel=new Set();const h=$('.chh');if(h&&CX.hh){h.innerHTML=CX.hh;
 function xi(){const x=CX.data.find(y=>String(y.id)==[...CX.sel][0]);if(!x)return;alert('Envoyé : '+dayL(x.cree_le)+' à '+hm(x.cree_le)+(x.auteur_id==uid()?' · '+(x.lu?'Lu par '+(CX.nm||'le destinataire'):'Pas encore lu'):''))}
 function xm(){const o=document.createElement('div');o.className='shb';o.onclick=()=>o.remove();o.innerHTML=`<div class="shc" onclick="event.stopPropagation()"><button class="b g" id="m1">Tout sélectionner</button><button class="b g" id="m2">Annuler la sélection</button></div>`;document.body.appendChild(o);
   o.querySelector('#m1').onclick=()=>{o.remove();const hid=CX.hid||new Set();CX.data.filter(x=>!hid.has(String(x.id))).forEach(x=>CX.sel.add(String(x.id)));if(!CX.hh)CX.hh=$('.chh').innerHTML;xh()};o.querySelector('#m2').onclick=()=>{o.remove();xc()}}
-async function xf(){const rows=[...CX.sel].map(i=>CX.data.find(x=>String(x.id)==i)).filter(x=>x&&(!x.type||x.type=='texte')).sort((a,b)=>new Date(a.cree_le)-new Date(b.cree_le));
-  if(!rows.length)return alert('Seuls les messages texte peuvent être transférés.');const txt='↪ Transféré\n'+rows.map(x=>x.contenu).join('\n');let T=[];
-  if(typeof AID!=='undefined'){const {data}=await sb.rpc('support_conversations');T=(data||[]).map(c=>({nom:c.nom,go:()=>sb.from('support_messages').insert({user_id:c.user_id,auteur_id:AID,contenu:txt})}))}
-  else{const {data}=await sb.rpc('conversations');T=[{nom:'Support TechClie',go:()=>sb.from('support_messages').insert({user_id:me.id,auteur_id:me.id,contenu:txt})},...(data||[]).map(c=>({nom:c.autre,go:()=>sb.from('messages').insert({demande_id:c.demande_id,technicien_id:c.technicien_id,auteur_id:me.id,contenu:txt})}))]}
+async function xf(){const rows=[...CX.sel].map(i=>CX.data.find(x=>String(x.id)==i)).filter(Boolean).sort((a,b)=>new Date(a.cree_le)-new Date(b.cree_le));if(!rows.length)return;let T=[];const src=CX.b;
+  if(typeof AID!=='undefined'){const {data}=await sb.rpc('support_conversations');T=(data||[]).map(c=>({nom:c.nom,b:'support',f:c.user_id,t:'support_messages',base:{user_id:c.user_id,auteur_id:AID}}))}
+  else{const {data}=await sb.rpc('conversations');T=[{nom:'Support TechClie',b:'support',f:me.id,t:'support_messages',base:{user_id:me.id,auteur_id:me.id}},...(data||[]).map(c=>({nom:c.autre,b:'chat',f:c.demande_id+'/'+c.technicien_id,t:'messages',base:{demande_id:c.demande_id,technicien_id:c.technicien_id,auteur_id:me.id}}))]}
   const o=document.createElement('div');o.className='shb';o.onclick=()=>o.remove();o.innerHTML=`<div class="shc" onclick="event.stopPropagation()" style="max-height:70vh;overflow:auto"><p style="margin:0 0 10px;font-weight:700">Transférer à…</p>${T.map((t,i)=>`<button class="b g" data-i="${i}">${esc(t.nom)}</button>`).join('')}</div>`;document.body.appendChild(o);
-  o.querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{o.remove();const {error}=await T[+b.dataset.i].go();xc();error?alert(error.message):tst('Transféré')})}
+  o.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{o.remove();xc();tst('Transfert en cours…');fwd(rows,T[+b.dataset.i],src)})}
+async function fwd(rows,T,src){try{let k=0;for(const x of rows){const row={...T.base,contenu:x.fichier?x.contenu:'↪ Transféré\n'+x.contenu};if(x.type&&x.type!='texte')row.type=x.type;
+    if(x.fichier){const ext=x.fichier.split('.').pop()||'bin',dest=T.f+'/'+Date.now()+'_'+(k++)+'.'+ext;
+      if(src===T.b){const {error}=await sb.storage.from(T.b).copy(x.fichier,dest);if(error)throw error}
+      else{const {data:bl,error:e1}=await sb.storage.from(src).download(x.fichier);if(e1)throw e1;const {error:e2}=await sb.storage.from(T.b).upload(dest,bl,{contentType:bl.type||MIME[ext]||'application/octet-stream'});if(e2)throw e2}
+      row.fichier=dest;row.nom_fichier=x.nom_fichier||null}
+    const {error}=await sb.from(T.t).insert(row);if(error)throw error}
+  tst('Transféré ✓')}catch(e){alert('Transfert impossible : '+(e.message||e))}}
 //FIN
   
