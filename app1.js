@@ -38,7 +38,7 @@ async function rc(){const em=$('#em').value.trim().toLowerCase();P={em};const {e
 async function rk(){const {error}=await sb.auth.verifyOtp({email:P.em,token:$('#cd').value.trim(),type:'email'});if(error)return ER('Accès bloqué : '+fr(error));
   R(`<div class="c"><h2>Nouveau mot de passe</h2><p class="m">Choisis un nouveau mot de passe pour ton compte.</p>${pwi('pa','Nouveau mot de passe')}<button class="b" onclick="np()">Enregistrer</button></div>`)}
 async function np(){const v=$('#pa').value;if(v.length<6)return ER('Mot de passe refusé : au moins 6 caractères.');const {error}=await sb.auth.updateUser({password:v});if(error)return ER(fr(error));load()}
-async function out(){await sb.auth.signOut();me=null;CO=null;TM=[];wel()}
+async function out(){try{await pushOff(1)}catch(e){}await sb.auth.signOut();me=null;CO=null;TM=[];wel()}
 async function pv(){
   const {data:pr}=await sb.from('parametres').select('valeur').eq('cle','verif_telephone').maybeSingle();
   if(!(pr&&pr.valeur===true))return cr();
@@ -48,4 +48,4 @@ async function pv(){
 async function ck2(){const {error}=await sb.auth.verifyOtp({phone:P.tel,token:$('#cd').value.trim(),type:'phone_change'});if(error)return ER(fr(error));cr()}
 async function cr(){const e=await mk(P);if(e)return R(`<div class="c"><h2>Création du compte</h2><div class="er">${esc(e)}</div><button class="b" onclick="wel()">Retour</button></div>`);LS.d('tc_pending');load()}
 //FIN
-         
+  
