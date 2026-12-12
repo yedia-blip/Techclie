@@ -46,7 +46,7 @@ function cretry(id){const pd=(CX.pend||[]).find(x=>x.id==id);if(pd){pd.st='wait'
 function cdrop(id){CX.pend=(CX.pend||[]).filter(x=>x.id!=id);cdraw(0)}
 var NLU=0,BG=0,BI=typeof AID!=='undefined'?3:1;
 function bdg(){const b=document.querySelectorAll('#nav button')[BI];if(b){let d=b.querySelector('.rdot');if(NLU>0&&!d){d=document.createElement('i');d.className='rdot';b.appendChild(d)}else if(!NLU&&d)d.remove()}
-  if(!BG&&typeof sb!=='undefined'&&sb){BG=1;nl();setTimeout(nettoyer,6000);sb.channel('bdg'+Date.now()).on('postgres_changes',{event:'*',schema:'public',table:'messages'},nl).on('postgres_changes',{event:'*',schema:'public',table:'support_messages'},nl).subscribe();setInterval(nl,30000)}}
+  if(!BG&&typeof sb!=='undefined'&&sb){BG=1;nl();setTimeout(nettoyer,6000);pushSync();sb.channel('bdg'+Date.now()).on('postgres_changes',{event:'*',schema:'public',table:'messages'},nl).on('postgres_changes',{event:'*',schema:'public',table:'support_messages'},nl).subscribe();setInterval(nl,30000)}}
 async function nl(){try{const {data}=await sb.rpc('non_lus');NLU=+data||0;bdg()}catch(e){}}
 Object.assign(I,{refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',chev:'<path d="m6 9 6 6 6-6"/>'});
 const cbd=(x,u,mine,pre)=>{const sec=x.nom_fichier&&/^\d+$/.test(x.nom_fichier)?+x.nom_fichier:0;
@@ -66,4 +66,4 @@ function cdraw(f){const b=$('#bb');if(!b||!CX||!CX.data)return;const nb=f||(inne
   const pend=(CX.pend||[]).map(pd=>{const o=pd.o,med=o.type=='photo'||o.type=='video';return `<div class="mrow"><div class="bub me ${med?'med':''}">${cbd({id:pd.id,type:o.type,contenu:o.contenu,nom_fichier:o.nom},pd.url,1)}<small>${pd.st=='err'?`<b class="perr" onclick="cretry('${pd.id}')">${ic('refresh',0,14)} Non envoyé · Renvoyer</b> <b class="perr" onclick="cdrop('${pd.id}')">✕</b>`:'<i class="spn2"></i>'}</small></div></div>`});
   b.innerHTML='<div class="dsep"><span>Fichiers supprimés après 5 jours · messages après 15 jours</span></div>'+((rows.join('')+pend.join(''))||'<div class="dsep"><span>Écris le premier message</span></div>');if(nb)scrollTo(0,document.body.scrollHeight);sdn()}
 //FIN
-    
+      
