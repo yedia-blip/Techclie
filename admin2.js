@@ -42,8 +42,9 @@ var CA=[],CDA=null;
 async function dmA(id){const d=DM.find(x=>x.id==id),{data,error}=await sb.rpc('admin_candidats',{p_demande:id});if(error)return alert(error.message);CA=data||[];CDA=d;
   R(`<div class="c"><button class="bk2" onclick="usr()">${ic('arrowl',0,24)}</button><h2 style="margin-top:12px">Choisir le technicien</h2><div class="k"><b>${esc((MT.find(x=>x.id==d.metier_id)||{}).nom)}</b><p class="m">${esc(d.ville)}</p>${esc(d.description)}</div><div id="msg"></div>${CA.map(c=>`<div class="k"><div class="who"><div class="av">${esc((c.nom||'?')[0])}</div><div><b>${esc(c.nom)}</b><div class="m">${esc(c.ville)} · ${c.entreprise?esc(c.entreprise)+' · ':''}${c.nb_avis?'★ '+c.moyenne+' ('+c.nb_avis+' avis)':'Pas encore noté'}</div></div></div><div class="m">${esc(c.experience||'')} · ${esc((c.competences||[]).join(', '))}</div><input id="m${c.id}" type="number" inputmode="numeric" placeholder="Montant convenu (Fc)"><button class="b" onclick="chA('${c.id}')">Choisir ce technicien</button></div>`).join('')||'<p class="m">Aucun candidat pour le moment.</p>'}</div>`,1)}
 async function chA(tid){const m=+$('#m'+tid).value;if(!m)return note('Entre le montant convenu.');if(!await conf('Confirmer ce technicien pour ce travail ?'))return;const {error}=await sb.rpc('admin_choisir_technicien',{p_demande:CDA.id,p_technicien:tid,p_montant:m});if(error)return note(error.message);await usr()}
-async function out(){await sb.auth.signOut();login()}
+async function out(){try{await pushOff(1)}catch(e){}await sb.auth.signOut();login()}
 addEventListener('error',e=>{hsp();$('#app').innerHTML='<div class="c"><div class="er">Erreur : '+esc(e.message)+'</div></div>'});
 start().catch(e=>{hsp();$('#app').innerHTML='<div class="c"><div class="er">Erreur : '+esc(e&&e.message||e)+'</div></div>'});
 //FIN
 //FIN
+                                                                                                       
