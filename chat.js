@@ -65,5 +65,4 @@ function cdraw(f){const b=$('#bb');if(!b||!CX||!CX.data)return;const nb=f||(inne
     return sep+`<div class="mrow ${sel.has(String(x.id))?'sl':''}"><div class="bub ${mine?'me':''} ${med?'med':''} ${rx.length?'hr':''}" data-id="${x.id}">${qt}${cbd(x,U[x.fichier],mine,vids.includes(x.id))}<small>${x.cree_le?hm(x.cree_le):''}${mine?(x.lu?' <span class="tk on">✓✓</span>':' <span class="tk">✓</span>'):''}</small>${rxh}</div></div>`});
   const pend=(CX.pend||[]).map(pd=>{const o=pd.o,med=o.type=='photo'||o.type=='video';return `<div class="mrow"><div class="bub me ${med?'med':''}">${cbd({id:pd.id,type:o.type,contenu:o.contenu,nom_fichier:o.nom},pd.url,1)}<small>${pd.st=='err'?`<b class="perr" onclick="cretry('${pd.id}')">${ic('refresh',0,14)} Non envoyé · Renvoyer</b> <b class="perr" onclick="cdrop('${pd.id}')">✕</b>`:'<i class="spn2"></i>'}</small></div></div>`});
   b.innerHTML='<div class="dsep"><span>Fichiers supprimés après 5 jours · messages après 15 jours</span></div>'+((rows.join('')+pend.join(''))||'<div class="dsep"><span>Écris le premier message</span></div>');if(nb)scrollTo(0,document.body.scrollHeight);sdn()}
-//FIN
-                                              
+//FIN                                    
