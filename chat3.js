@@ -38,13 +38,14 @@ async function nettoyer(){try{const adm=typeof AID!=='undefined',{data}=await sb
 const VPK='BFpsvr-E1Cw8vpmF0rzidGCPaURhcEVFFbOh0UEyIu1TrmTHPkkVLN0ds30WcsS-w6IytIugk1VQ2PLcLd-5gVE';
 Object.assign(I,{bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'});
 const u8=s=>{const b=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
-const pst=()=>typeof Notification!=='undefined'&&Notification.permission==='granted'&&localStorage.getItem('pnoff'+uid())!=='1';
-async function pushOn(q){try{if(!('serviceWorker' in navigator)||!('PushManager' in window)||typeof Notification==='undefined'){if(!q)alert('Les notifications ne sont pas disponibles sur ce téléphone ou ce navigateur.');return}
-  if(Notification.permission!=='granted'){if(q)return;const p=await Notification.requestPermission();if(p!=='granted')return alert('Notifications refusées. Tu peux les autoriser dans les réglages du navigateur.')}
+const pst=()=>typeof Notification!=='undefined'&&Notification.permission==='granted'&&localStorage.getItem('pon'+uid())==='1';
+async function pushOn(q){try{if(!('serviceWorker' in navigator)||!('PushManager' in window)||typeof Notification==='undefined'){if(!q)alert('Les notifications ne sont pas disponibles ici. Installe d’abord l’application sur ton écran d’accueil (menu ⋮ du navigateur → Installer l’application), puis réessaie.');return}
+  if(Notification.permission!=='granted'){if(q)return;const p=await Notification.requestPermission();if(p!=='granted')return alert('Notifications refusées. Installe d’abord l’application sur ton écran d’accueil (menu ⋮ du navigateur → Installer l’application), ouvre-la, puis réessaie et touche Autoriser.')}
   const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VPK)});const j=s.toJSON(),{error}=await sb.rpc('push_enregistrer',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_app:typeof AID!=='undefined'?'admin':'app'});if(error)throw error;
-  localStorage.removeItem('pnoff'+uid());if(!q)tst('Notifications activées ✓')}catch(e){if(!q)alert('Impossible d’activer les notifications : '+(e.message||e))}}
-async function pushOff(q){try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s)await sb.rpc('push_retirer',{p_endpoint:s.endpoint});if(!q){localStorage.setItem('pnoff'+uid(),'1');tst('Notifications désactivées')}}catch(e){}}
+  localStorage.removeItem('pnoff'+uid());localStorage.setItem('pon'+uid(),'1');if(!q)tst('Notifications activées ✓')}catch(e){if(!q)alert('Impossible d’activer les notifications : '+(e.message||e))}}
+async function pushOff(q){try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s)await sb.rpc('push_retirer',{p_endpoint:s.endpoint});localStorage.removeItem('pon'+uid());if(!q){localStorage.setItem('pnoff'+uid(),'1');tst('Notifications désactivées')}}catch(e){}}
 function pushT(){pst()?pushOff():pushOn()}
 function pushBar(){if($('#ntb')||typeof Notification==='undefined'||Notification.permission!=='default'||localStorage.getItem('ntd'))return;const o=document.createElement('div');o.id='ntb';o.className='ntb';o.innerHTML=`<span>Activer les notifications pour ne pas rater un message ?</span><button class="b s" onclick="localStorage.setItem('ntd','1');$('#ntb').remove();pushOn()">Activer</button><button class="ib" onclick="localStorage.setItem('ntd','1');$('#ntb').remove()">${ic('x',0,20)}</button>`;document.body.appendChild(o)}
 function pushSync(){if(typeof Notification==='undefined')return;if(Notification.permission==='granted'){if(localStorage.getItem('pnoff'+uid())!=='1')pushOn(1)}else setTimeout(pushBar,7000)}
 //FIN
+  
