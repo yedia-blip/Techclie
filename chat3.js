@@ -47,7 +47,5 @@ async function pushOff(q){try{const reg=await navigator.serviceWorker.ready,s=aw
 function pushT(){pst()?pushOff():pushOn()}
 function pushBar(){if($('#ntb')||typeof Notification==='undefined'||Notification.permission!=='default'||localStorage.getItem('ntd'))return;const o=document.createElement('div');o.id='ntb';o.className='ntb';o.innerHTML=`<span>Activer les notifications pour ne pas rater un message ?</span><button class="b s" onclick="localStorage.setItem('ntd','1');$('#ntb').remove();pushOn()">Activer</button><button class="ib" onclick="localStorage.setItem('ntd','1');$('#ntb').remove()">${ic('x',0,20)}</button>`;document.body.appendChild(o)}
 function pushSync(){if(typeof Notification==='undefined')return;if(Notification.permission==='granted'){if(localStorage.getItem('pnoff'+uid())!=='1')pushOn(1)}else setTimeout(pushBar,7000)}
-async function pushTest(){try{const reg=await navigator.serviceWorker.ready;const pr=new Promise(r=>{const h=e=>{if(e.data&&String(e.data).indexOf('push-v')==0){navigator.serviceWorker.removeEventListener('message',h);r(e.data)}};navigator.serviceWorker.addEventListener('message',h);setTimeout(()=>r(null),2500)});if(reg.active)reg.active.postMessage('v');const v=await pr,perm=typeof Notification!=='undefined'?Notification.permission:'indisponible';
-  await reg.showNotification('Test TechClie',{body:'Si tu vois cette notification, l’affichage fonctionne.',icon:'icon-192.png',tag:'test'});alert('Permission : '+perm+' · Service worker : '+(v||'ancien, sans notifications')+' · Compte enregistré : '+(pst()?'oui':'non'))}catch(e){alert('Test impossible : '+(e.message||e))}}
 //FIN
-                                                                
+    
