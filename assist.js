@@ -26,6 +26,7 @@ const KB=[
 {k:['installer','installation','ecran d accueil','telecharger','ajouter a l ecran'],a:'Pour installer TechClie : ouvre le site dans Chrome, touche le menu ⋮ en haut à droite, puis « Installer l’application » (ou « Ajouter à l’écran d’accueil »). Une icône TechClie apparaît sur ton écran d’accueil. Installe l’application avant d’activer les notifications.'},
 {k:['notification','notifier','alerte','push','prevenir','prevenu','sonnerie','recois pas'],a:'Pour recevoir les notifications :\n1) Installe d’abord l’application sur ton écran d’accueil (menu ⋮ du navigateur → Installer l’application).\n2) Ouvre l’application installée.\n3) Touche ta photo en haut à gauche → « Notifications ».\n4) Touche « Autoriser » dans la fenêtre qui s’affiche.\nSi rien n’apparaît ou si c’est bloqué : appui long sur l’icône TechClie → Infos sur l’application → Notifications → Activer.'},
 {k:['code','email','e-mail','verification','confirmation','inscription','spam'],a:'À l’inscription, un code à 6 chiffres est envoyé par e-mail : entre-le pour confirmer ton compte. Pense à vérifier tes spams.'},
+{k:['masque','masquer','numero','telephone','whatsapp','contacter','appeler','mail','coordonnees'],a:'Pour ta sécurité, les numéros de téléphone et les e-mails écrits dans les messages et les offres sont masqués tant que le travail n’est pas confirmé. Une fois le technicien confirmé (ou le marché accepté), un bouton téléphone apparaît pour appeler.'},
 {k:['probleme','bug','erreur','marche pas','bloque','panne'],a:'Désolé pour ce souci. Décris-le au support depuis Messages → Support TechClie.',x:1}];
 function ans(n){let best=null,bs=0;const me_=me.role=='technicien'?'t':'c';for(const e of KB){if(e.r&&e.r!=me_)continue;let s=0;for(const k of e.k)if(n.includes(k))s+=k.length>5?2:1;if(e.r&&s)s+=.5;if(s>bs){bs=s;best=e}}
   return best?{b:1,t:best.a,x:best.x}:{b:1,t:'Je n’ai pas trouvé de réponse précise. Essaie avec des mots comme : connects, dépôt, offre, candidat, publicité, marché, messages, compte… Si ton problème est particulier, écris au support.',x:1}}
@@ -39,4 +40,4 @@ async function asend(v){const i=$('#asq');v=(v||(i&&i.value)||'').trim();if(!v)r
   AS.push({b:1,t:'…'});asd();setTimeout(()=>{AS.pop();AS.push(ans(n));asd()},500)}
 function asx(){const o=$('#as');if(o)o.remove();sup()}
 //FIN
-    
+  
