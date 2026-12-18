@@ -12,5 +12,5 @@ async function ptec(id){if($('#pf'))return;const o=document.createElement('div')
   <h3>Publicité</h3><div class="k">${p.pub?`<div class="bub med" style="margin:0 0 8px">${vcard(pubx(p.pub.video))}</div><b>${esc(p.pub.titre)}</b>`:'<p class="m">Cette entreprise n’a pas de publicité.</p>'}</div>
   <h3>Avis des clients</h3><div class="k">${[5,4,3,2,1].map(n=>`<div class="bar5"><span style="width:44px">${n} ★</span><div><i style="width:${tot?Math.round((E[n]||0)/tot*100):0}%"></i></div><span style="width:26px;text-align:right">${E[n]||0}</span></div>`).join('')}</div>
   ${(p.avis||[]).map(a=>`<div class="k"><div class="row"><b>${esc(a.auteur||'Client')}</b><span class="stars">${st(a.etoiles)}</span></div><div class="m">${djx(a.cree_le)}</div>${a.commentaire?`<p style="margin:6px 0">${esc(a.commentaire)}</p>`:''}${(a.felicitations||[]).map(f=>`<span class="tg2">${esc(f)}</span>`).join('')}</div>`).join('')}
-  </div>`}
+  ${typeof sgl==='function'?`<div class="acts" style="margin:16px 0 30px"><button class="b g s" onclick="sgl('${p.id}')">Signaler</button><button class="b g s dng" onclick="blq('${p.id}')">Bloquer</button></div>`:''}</div>`}
 //FIN
