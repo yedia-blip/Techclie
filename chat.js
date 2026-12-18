@@ -46,7 +46,7 @@ function cretry(id){const pd=(CX.pend||[]).find(x=>x.id==id);if(pd){pd.st='wait'
 function cdrop(id){CX.pend=(CX.pend||[]).filter(x=>x.id!=id);cdraw(0)}
 var NLU=0,BG=0,BI=typeof AID!=='undefined'?3:1;
 function bdg(){const b=document.querySelectorAll('#nav button')[BI];if(b){let d=b.querySelector('.rdot');if(NLU>0&&!d){d=document.createElement('i');d.className='rdot';b.appendChild(d)}else if(!NLU&&d)d.remove()}
-  if(!BG&&typeof sb!=='undefined'&&sb){BG=1;nl();setTimeout(nettoyer,6000);pushSync();sb.channel('bdg'+Date.now()).on('postgres_changes',{event:'*',schema:'public',table:'messages'},nl).on('postgres_changes',{event:'*',schema:'public',table:'support_messages'},nl).subscribe();setInterval(nl,30000)}}
+  if(!BG&&typeof sb!=='undefined'&&sb){BG=1;nl();setTimeout(nettoyer,6000);pushSync();if(typeof cguCheck==='function')cguCheck();sb.channel('bdg'+Date.now()).on('postgres_changes',{event:'*',schema:'public',table:'messages'},nl).on('postgres_changes',{event:'*',schema:'public',table:'support_messages'},nl).subscribe();setInterval(nl,30000)}}
 async function nl(){try{const {data}=await sb.rpc('non_lus');NLU=+data||0;bdg()}catch(e){}}
 Object.assign(I,{refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',chev:'<path d="m6 9 6 6 6-6"/>'});
 const cbd=(x,u,mine,pre)=>{const sec=x.nom_fichier&&/^\d+$/.test(x.nom_fichier)?+x.nom_fichier:0;
