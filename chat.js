@@ -27,7 +27,7 @@ async function cref(){const b=$('#bb');if(!b||!CX)return;const cols='id,auteur_i
   const data=r.data||[],hr=await sb.from('messages_masques').select('message_id').eq('user_id',uid()).eq('tbl',CX.t);CX.hid=new Set((hr.data||[]).map(x=>x.message_id));
   const ps=data.filter(x=>x.fichier).map(x=>x.fichier),U=CX.U||{};if(ps.length){const {data:su}=await sb.storage.from(CX.b).createSignedUrls(ps,3600);(su||[]).forEach(x=>U[x.path]=x.signedUrl)}
   CX.U=U;CX.data=data;cdraw(1)}
-async function cview(o){CX.avo=o.av;CX.nm=o.titre;CX.avm=o.avm||'';R(`<div class="chh"><button class="bk bk2" onclick="${o.back}">${ic('arrowl',0,24)}</button>${o.av}<div><b>${esc(o.titre)}</b><div class="m">${esc(o.sous||'')}</div></div></div><div class="c" style="padding-bottom:84px"><div id="bb"></div></div><button id="sdn" class="sdn" style="display:none" onclick="scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">${ic('chev',0,22)}</button><div id="rplb" class="rplb"></div>${cbar()}`,null,'cwp');
+async function cview(o){CX.avo=o.av;CX.nm=o.titre;CX.avm=o.avm||'';R(`<div class="chh"><button class="bk bk2" onclick="${o.back}">${ic('arrowl',0,24)}</button>${o.av}<div><b>${esc(o.titre)}</b><div class="m">${esc(o.sous||'')}</div></div>${o.tel?`<a class="bk2" style="margin-left:auto" href="tel:${esc(o.tel)}">${ic('phone',0,22)}</a>`:''}</div><div class="c" style="padding-bottom:84px"><div id="bb"></div></div><button id="sdn" class="sdn" style="display:none" onclick="scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">${ic('chev',0,22)}</button><div id="rplb" class="rplb"></div>${cbar()}`,null,'cwp');
   const bb=$('#bb');let tm=0,mv=0;bb.oncontextmenu=e=>e.preventDefault();bb.onpointerdown=e=>{const el=e.target.closest('.bub[data-id]');if(!el)return;mv=0;clearTimeout(tm);tm=setTimeout(()=>{if(!mv&&!(CX.sel&&CX.sel.size))xs(el.dataset.id)},450)};bb.onpointermove=()=>{mv=1;clearTimeout(tm)};bb.onpointerup=bb.onpointercancel=()=>clearTimeout(tm);
   bb.addEventListener('click',e=>{if(CX.sel&&CX.sel.size){const el=e.target.closest('.bub[data-id]');e.preventDefault();e.stopPropagation();if(el)xs(el.dataset.id)}},true);onscroll=sdn;
   await cref();CX.rd&&CX.rd();if(RT)sb.removeChannel(RT);
@@ -40,7 +40,7 @@ async function csend(o){if(CX.rep){o.rep=CX.rep.id;CX.rep=null;rpb()}const cx=CX
 async function cgo2(cx,pd){pd.st='wait';try{const o=pd.o,row={contenu:o.contenu};if(o.type)row.type=o.type;if(o.rep)row.reponse_a=o.rep;
     if(o.blob){if(!pd.path){const p=cx.f()+'/'+Date.now()+'.'+o.ext,{error:e1}=await sb.storage.from(cx.b).upload(p,o.blob,{contentType:o.ct});if(e1)throw e1;pd.path=p}row.fichier=pd.path;row.nom_fichier=o.nom||null}
     const {data,error}=await sb.from(cx.t).insert({...cx.base(),...row}).select().single();if(error)throw error;
-    cx.pend=cx.pend.filter(x=>x!==pd);if(data){cx.data=cx.data||[];if(!cx.data.some(x=>x.id==data.id))cx.data.push(data);if(data.fichier&&pd.url){cx.U=cx.U||{};cx.U[data.fichier]=pd.url}}}catch(e){pd.st='err'}
+    cx.pend=cx.pend.filter(x=>x!==pd);if(o.contenu&&data&&!o.blob&&data.contenu!==o.contenu)tst('Numéros et e-mails masqués jusqu’à la confirmation du travail');if(data){cx.data=cx.data||[];if(!cx.data.some(x=>x.id==data.id))cx.data.push(data);if(data.fichier&&pd.url){cx.U=cx.U||{};cx.U[data.fichier]=pd.url}}}catch(e){pd.st='err'}
   if(CX===cx)cdraw(1)}
 function cretry(id){const pd=(CX.pend||[]).find(x=>x.id==id);if(pd){pd.st='wait';cdraw(1);cgo2(CX,pd)}}
 function cdrop(id){CX.pend=(CX.pend||[]).filter(x=>x.id!=id);cdraw(0)}
@@ -64,5 +64,6 @@ function cdraw(f){const b=$('#bb');if(!b||!CX||!CX.data)return;const nb=f||(inne
     const og=x.reponse_a?CX.data.find(y=>String(y.id)==String(x.reponse_a)):null,qt=og?`<div class="qt" onclick="xj('${og.id}')"><b>${og.auteur_id==uid()?'Vous':esc(CX.nm||'')}</b><span>${esc(rtx(og))}</span></div>`:'';
     return sep+`<div class="mrow ${sel.has(String(x.id))?'sl':''}"><div class="bub ${mine?'me':''} ${med?'med':''} ${rx.length?'hr':''}" data-id="${x.id}">${qt}${cbd(x,U[x.fichier],mine,vids.includes(x.id))}<small>${x.cree_le?hm(x.cree_le):''}${mine?(x.lu?' <span class="tk on">✓✓</span>':' <span class="tk">✓</span>'):''}</small>${rxh}</div></div>`});
   const pend=(CX.pend||[]).map(pd=>{const o=pd.o,med=o.type=='photo'||o.type=='video';return `<div class="mrow"><div class="bub me ${med?'med':''}">${cbd({id:pd.id,type:o.type,contenu:o.contenu,nom_fichier:o.nom},pd.url,1)}<small>${pd.st=='err'?`<b class="perr" onclick="cretry('${pd.id}')">${ic('refresh',0,14)} Non envoyé · Renvoyer</b> <b class="perr" onclick="cdrop('${pd.id}')">✕</b>`:'<i class="spn2"></i>'}</small></div></div>`});
-  b.innerHTML='<div class="dsep"><span>Fichiers supprimés après 5 jours · messages après 15 jours</span></div>'+((rows.join('')+pend.join(''))||'<div class="dsep"><span>Écris le premier message</span></div>');if(nb)scrollTo(0,document.body.scrollHeight);sdn()}
-//FIN                                    
+  b.innerHTML='<div class="dsep"><span>Fichiers supprimés après 5 jours · messages après 15 jours</span></div>'+(CX.t=='messages'&&!CX.cf?'<div class="dsep"><span>🔒 Numéros et e-mails masqués jusqu’à la confirmation du travail</span></div>':'')+((rows.join('')+pend.join(''))||'<div class="dsep"><span>Écris le premier message</span></div>');if(nb)scrollTo(0,document.body.scrollHeight);sdn()}
+//FIN
+    
