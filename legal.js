@@ -11,6 +11,7 @@ const CGU=`<h3>Conditions d’utilisation</h3>
 <p><b>Données collectées.</b> Nom, sexe, date de naissance, ville, téléphone, e-mail, photo, métiers et compétences, messages, fichiers et vidéos que tu envoies, historique de tes dépôts, et l’identifiant de ton téléphone pour les notifications.</p>
 <p><b>Utilisation.</b> Faire fonctionner l’application, sécuriser les comptes, envoyer les notifications et répondre au support.</p>
 <p><b>Ce que les autres voient.</b> Ton nom, ta photo, ta ville, tes métiers, ta note et tes avis, ton entreprise et ta publicité. Ton numéro de téléphone n’est partagé qu’après la confirmation d’un travail avec la personne concernée.</p>
+<p><b>Vérification d’identité (facultative).</b> Si tu demandes le badge « Vérifié », ta pièce d’identité et ton selfie sont vus seulement par le développeur et supprimés dès que la vérification est terminée. Seul le badge est conservé.</p>
 <p><b>Prestataires techniques.</b> Supabase (base de données et fichiers), Google (e-mails et notifications) et GitHub (hébergement du site).</p>
 <p><b>Durée de conservation.</b> Fichiers des messages : 5 jours. Messages : 15 jours. Si tu supprimes ton compte, tes données personnelles sont effacées ; l’historique des paiements est conservé pour la comptabilité.</p>
 <p><b>Tes droits.</b> Tu peux modifier ton profil, supprimer ton compte (Compte → Supprimer mon compte) et contacter le support pour toute demande sur tes données.</p>`;
