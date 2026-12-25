@@ -27,6 +27,7 @@ const KB=[
 {k:['notification','notifier','alerte','push','prevenir','prevenu','sonnerie','recois pas'],a:'Pour recevoir les notifications :\n1) Installe d’abord l’application sur ton écran d’accueil (menu ⋮ du navigateur → Installer l’application).\n2) Ouvre l’application installée.\n3) Touche ta photo en haut à gauche → « Notifications ».\n4) Touche « Autoriser » dans la fenêtre qui s’affiche.\nSi rien n’apparaît ou si c’est bloqué : appui long sur l’icône TechClie → Infos sur l’application → Notifications → Activer.'},
 {k:['code','email','e-mail','verification','confirmation','inscription','spam'],a:'À l’inscription, un code à 6 chiffres est envoyé par e-mail : entre-le pour confirmer ton compte. Pense à vérifier tes spams.'},
 {k:['masque','masquer','numero','telephone','whatsapp','contacter','appeler','mail','coordonnees'],a:'Pour ta sécurité, les numéros de téléphone et les e-mails écrits dans les messages et les offres sont masqués tant que le travail n’est pas confirmé. Une fois le technicien confirmé (ou le marché accepté), un bouton téléphone apparaît pour appeler.'},
+{k:['visite','guide','tutoriel','demarrer','commencer','debuter','comment ca marche','explication'],a:'Pour revoir la visite guidée : touche ta photo en haut à gauche, puis « Revoir la visite guidée ». Je peux aussi répondre à tes questions : connects, dépôts, offres, publicité, messages, compte…'},
 {k:['signaler','signalement','bloquer','harcel','arnaque','insulte','conditions','confidentialite','cgu'],a:'Pour signaler ou bloquer quelqu’un : dans une conversation, reste appuyé sur un message puis touche ⋮ → « Signaler ce contact » ou « Bloquer ce contact ». Tu peux aussi le faire depuis le profil d’un technicien. Les contacts bloqués se retrouvent dans le menu de ta photo → « Contacts bloqués ». Les conditions d’utilisation et la confidentialité sont dans le même menu.'},
 {k:['probleme','bug','erreur','marche pas','bloque','panne'],a:'Désolé pour ce souci. Décris-le au support depuis Messages → Support TechClie.',x:1}];
 function ans(n){let best=null,bs=0;const me_=me.role=='technicien'?'t':'c';for(const e of KB){if(e.r&&e.r!=me_)continue;let s=0;for(const k of e.k)if(n.includes(k))s+=k.length>5?2:1;if(e.r&&s)s+=.5;if(s>bs){bs=s;best=e}}
@@ -41,4 +42,3 @@ async function asend(v){const i=$('#asq');v=(v||(i&&i.value)||'').trim();if(!v)r
   AS.push({b:1,t:'…'});asd();setTimeout(()=>{AS.pop();AS.push(ans(n));asd()},500)}
 function asx(){const o=$('#as');if(o)o.remove();sup()}
 //FIN
-  
