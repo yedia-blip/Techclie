@@ -30,7 +30,7 @@ async function sen(){const n=$('#en').value.trim(),v=$('#ev').value.trim(),a=$('
 const offc=x=>`<div class="k"><div class="who">${AV(x.chercheur_id,x.chercheur,x.photo,44)}<div><b>${esc(x.chercheur)}</b><div class="m">${esc(x.metier)} · ${esc(x.ville)} · ${new Date(x.cree_le).toLocaleDateString('fr-FR')}</div></div></div><p style="margin:6px 0">${esc(x.description)}</p>${x.postule?(x.retenu?`<span class="ch ok">Retenu · ${F(x.montant)}</span><button class="b g" onclick="opn('${x.id}')">Écrire au client</button>`:x.statut=='ouverte'?`<span class="ch wa">En attente de réponse</span><button class="b g" onclick="opn('${x.id}')">Écrire au client</button>`:'<span class="ch bad">Non retenu</span>'):`<button class="b" onclick="pos('${x.id}')">Postuler (−1 connect)</button>`}</div>`;
 async function offt(){R(LD,2);const {data}=await sb.rpc('offres_technicien');OF=data||[];
   const n1=OF.filter(x=>!x.postule&&x.statut=='ouverte'),n2=OF.filter(x=>x.postule),l=ot=='o'?n1:n2;
-  R(`<div class="c"><h2>Offres de services</h2><div class="seg"><button class="${ot=='o'?'on':''}" onclick="ot='o';offt()">Offres (${n1.length})</button><button class="${ot=='c'?'on':''}" onclick="ot='c';offt()">Mes candidatures (${n2.length})</button></div><div id="msg"></div>${l.map(offc).join('')||'<p class="m">'+(ot=='o'?'Aucune offre pour tes métiers dans ta ville pour le moment.':'Tu n’as pas encore postulé.')+'</p>'}</div>`,2)}
+  R(`<div class="c"><h2>Offres de services</h2><div class="seg"><button class="${ot=='o'?'on':''}" onclick="ot='o';offt()">Offres (${n1.length})</button><button class="${ot=='c'?'on':''}" onclick="ot='c';offt()">Mes candidatures (${n2.length})</button></div><div id="msg"></div>${ot=='o'&&n1.length>1?ofb(n1):''}<div id="ofl">${ofh(l)}</div></div>`,2)}
 async function pos(id){const {error}=await sb.rpc('postuler',{p_demande:id});if(error){if(/connect|bloqué/i.test(error.message))return msg(error.message,'dep()',2);return note(error.message)}await rme();offt()}
 function opn(id){const x=OF.find(y=>y.id==id);openThr({did:id,tid:me.id,nom:x.chercheur,ph:x.photo,oid:x.chercheur_id,metier:x.metier})}
 function pick(add){N={sk:[],add};
@@ -52,4 +52,3 @@ async function fin(){const {data,error}=await sb.rpc('corriger_test',{p_test:T.i
   if(data.seconde_chance)return msg(`Score : ${data.score}/10. Tu as droit à une seconde chance avec d’autres questions.`,'stt()');
   msg(`Score : ${data.score}/10. ${data.raison||'Métier non validé.'}`,'home()')}
 //FIN
-                                                       
